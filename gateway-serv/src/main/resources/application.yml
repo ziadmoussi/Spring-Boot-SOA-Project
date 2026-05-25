@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: gateway-serv
+
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: student-route
+            uri: http://localhost:8095
+            predicates:
+              - Path=/api/**
+
+          - id: course-route
+            uri: http://localhost:8096
+            predicates:
+              - Path=/courses/**
+
+server:
+  port: 8888
